@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ParallaxHeroBackground } from "@/components/ParallaxHeroBackground";
-import { SITE } from "@/lib/site";
+import { SERVICES, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Tarieven — Ren Ji Tang",
@@ -9,16 +9,6 @@ export const metadata: Metadata = {
     "Bekijk de tarieven voor acupunctuur, massage, cupping en andere TCM behandelingen bij Ren Ji Tang in 's-Hertogenbosch.",
   alternates: { canonical: "/tarieven" },
 };
-
-const tarieven = [
-  { behandeling: "Acupunctuur", duur: "60 min", prijs: "vanaf €65" },
-  { behandeling: "Tuina Massage", duur: "60 min", prijs: "vanaf €65" },
-  { behandeling: "Tuina Massage", duur: "90 min", prijs: "vanaf €85" },
-  { behandeling: "Cupping", duur: "45 min", prijs: "vanaf €55" },
-  { behandeling: "Guasha", duur: "45 min", prijs: "vanaf €55" },
-  { behandeling: "Moxibustie", duur: "45 min", prijs: "vanaf €55" },
-  { behandeling: "Kruidengeneeskunde consult", duur: "60 min", prijs: "vanaf €65" },
-];
 
 export default function TarievenPage() {
   return (
@@ -56,30 +46,33 @@ export default function TarievenPage() {
               Tarief
             </span>
           </div>
-          {tarieven.map((t, i) => (
+          {SERVICES.map((s, i) => (
             <div
-              key={`${t.behandeling}-${t.duur}-${i}`}
+              key={s.id}
               className={`grid grid-cols-3 border-b border-stone-100 px-6 py-4 ${
                 i % 2 === 0 ? "bg-white" : "bg-[#F4FAF0]"
               }`}
             >
-              <span className="font-cormorant text-lg text-[#1A2E1A]">{t.behandeling}</span>
-              <span className="self-center font-lato text-sm text-[#6B8C6B]">{t.duur}</span>
+              <span className="font-cormorant text-lg text-[#1A2E1A]">{s.naam}</span>
+              <span className="self-center font-lato text-sm text-[#6B8C6B]">{s.duur} min</span>
               <span className="self-center text-right font-lato text-sm font-bold text-[#C0392B]">
-                {t.prijs}
+                €{s.prijs}
               </span>
             </div>
           ))}
         </div>
 
         <div className="mb-10 space-y-2 rounded-sm bg-[#EDE8DC] p-6 font-lato text-sm text-[#3D5C3D]">
-          <p>✓ Veel zorgverzekeraars vergoeden TCM behandelingen (aanvullend pakket) *</p>
-          <p>✓ Vraag naar onze behandelpakketten voor meerdere sessies</p>
+          <p>
+            ✓ <strong>Acupunctuur</strong> en <strong>TuiNa</strong> komen in aanmerking voor vergoeding via de
+            aanvullende verzekering (afhankelijk van uw polis).
+          </p>
+          <p>
+            ✓ <strong>Alle andere behandelingen komen niet in aanmerking voor vergoeding.</strong>
+          </p>
           <p className="mt-4 text-xs italic text-[#6B8C6B]">
-            * De vergoeding van TCM-behandelingen verschilt per zorgverzekeraar en per aanvullend pakket. Wij
-            adviseren u vooraf uw polisvoorwaarden te raadplegen of contact op te nemen met uw
-            zorgverzekeraar om te bevestigen welke behandelingen vergoed worden en onder welke voorwaarden.
-            Ren Ji Tang is aangesloten bij Zhong, KAB Koepel en SCAG, wat de kans op vergoeding vergroot.
+            Vergoeding verschilt per zorgverzekeraar. Raadpleeg uw polis of neem contact op met uw verzekeraar.
+            Ren Ji Tang is aangesloten bij Zhong, KAB Koepel en SCAG.
           </p>
           <p className="pt-2">
             <Link
