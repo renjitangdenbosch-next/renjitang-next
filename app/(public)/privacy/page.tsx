@@ -103,7 +103,7 @@ export default function PrivacyPage() {
             </h2>
             <p className="leading-relaxed text-stone-600 dark:text-stone-300">
               Boekingsgegevens bewaren wij conform de wettelijke bewaartermijnen. Medische dossiers bewaren wij
-              minimaal 15 jaar conform de WGBO. Overige gegevens worden niet langer bewaard dan noodzakelijk.
+              minimaal 20 jaar conform de WGBO. Overige gegevens worden niet langer bewaard dan noodzakelijk.
             </p>
           </div>
 

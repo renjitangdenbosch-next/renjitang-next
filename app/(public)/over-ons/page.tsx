@@ -56,6 +56,20 @@ export default function OverOnsPage() {
           bij erkende beroepsorganisaties. Uw veiligheid en comfort staan voorop.
         </p>
 
+        <section className="mt-10 rounded-2xl border border-gold/25 bg-[#F4FAF0] p-6" aria-labelledby="team-heading">
+          <h2 id="team-heading" className="font-cormorant text-3xl text-ink">
+            Behandelaars
+          </h2>
+          <ul className="mt-4 space-y-2 font-lato text-ink/90">
+            <li>
+              <strong>Fengqin Liu</strong> — hoofdbehandelaar
+            </li>
+            <li>
+              <strong>Xige Yu</strong>
+            </li>
+          </ul>
+        </section>
+
         <div className="mt-12 grid gap-8 sm:grid-cols-2">
           <div className="relative aspect-[4/3] overflow-hidden rounded-sm">
             <Image

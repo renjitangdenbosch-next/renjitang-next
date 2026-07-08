@@ -91,6 +91,28 @@ export default function TarievenPage() {
           </p>
         </div>
 
+        <section
+          className="mb-10 rounded-sm bg-white p-6 font-lato text-sm text-[#3D5C3D] shadow-sm"
+          aria-labelledby="annuleringsvoorwaarden-heading"
+        >
+          <h2
+            id="annuleringsvoorwaarden-heading"
+            className="font-cormorant text-2xl text-[#1A2E1A]"
+          >
+            Annuleringsvoorwaarden
+          </h2>
+          <p className="mt-3 leading-relaxed">
+            Afspraken kunnen kosteloos worden geannuleerd tot{" "}
+            <strong>24 uur van tevoren</strong>.
+          </p>
+          <p className="mt-2 leading-relaxed">
+            Online gemaakte afspraken kunt u zelf eenvoudig{" "}
+            <strong>online annuleren</strong>; dit proces is volledig{" "}
+            <strong>geautomatiseerd</strong> en u ontvangt automatisch een
+            bevestiging.
+          </p>
+        </section>
+
         <Link href={SITE.bookingUrl} className="btn-primary inline-block">
           Maak een afspraak →
         </Link>

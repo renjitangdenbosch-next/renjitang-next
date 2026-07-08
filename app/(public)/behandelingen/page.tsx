@@ -78,6 +78,22 @@ export default function BehandelingenPage() {
             ))}
           </ul>
 
+          <section
+            className="mt-14 rounded-2xl border border-[#c8a040]/30 bg-[#F4FAF0] p-6"
+            aria-labelledby="vergoeding-heading"
+          >
+            <h2 id="vergoeding-heading" className="font-cormorant text-3xl text-ink">
+              Vergoedingen
+            </h2>
+            <p className="mt-3 font-lato text-sm leading-relaxed text-ink/90">
+              <strong>Acupunctuur</strong> en <strong>TuiNa</strong> komen in aanmerking voor vergoeding
+              via de aanvullende verzekering (afhankelijk van uw polisvoorwaarden).
+            </p>
+            <p className="mt-2 font-lato text-sm leading-relaxed text-ink/90">
+              <strong>Alle andere behandelingen komen niet in aanmerking voor vergoeding.</strong>
+            </p>
+          </section>
+
           <section className="mt-24 border-t border-gold/20 pt-16" aria-labelledby="tarieven-heading">
             <h2 id="tarieven-heading" className="font-cormorant text-3xl text-ink">
               Tijden en tarieven

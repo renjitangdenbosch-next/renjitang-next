@@ -12,6 +12,7 @@ export const BEHANDELING_NAV_ITEMS = [
 
 export const HEADER_LINKS = [
   { href: "/over-ons", label: "Over ons" },
+  { href: "/tarieven", label: "Tarieven" },
   { href: SITE.contactFormUrl, label: "Contact" },
 ] as const;
 
