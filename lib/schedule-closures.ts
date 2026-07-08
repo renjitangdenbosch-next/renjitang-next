@@ -5,7 +5,7 @@ const TZ = "Europe/Amsterdam";
 
 /** Standaardtekst sitewide banner (cursus juni 2026). */
 export const COURSE_2026_JUNE_ANNOUNCEMENT =
-  "Wegens cursus gesloten van 15 t/m 21 juni" as const;
+  "Gesloten tot 21 juni" as const;
 
 export type ScheduleClosure = {
   id: string;
