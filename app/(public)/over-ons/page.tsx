@@ -65,7 +65,7 @@ export default function OverOnsPage() {
               <strong>Fengqin Liu</strong> — hoofdbehandelaar
             </li>
             <li>
-              <strong>Xige Yu</strong>
+              <strong>Xige Yu</strong> — behandelaar
             </li>
           </ul>
         </section>

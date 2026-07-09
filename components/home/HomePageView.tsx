@@ -1,3 +1,4 @@
+import { BehandelaarsHighlight } from "@/components/sections/BehandelaarsHighlight";
 import { BehandelingenGrid } from "@/components/sections/BehandelingenGrid";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { Hero } from "@/components/sections/Hero";
@@ -11,6 +12,7 @@ export function HomePageView() {
       <Hero />
       <HomeTrustGrid />
       <BehandelingenGrid />
+      <BehandelaarsHighlight />
       <OverOns />
       <Testimonials />
       <CTABanner />

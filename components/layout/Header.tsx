@@ -36,7 +36,11 @@ export function Header() {
   }, [menuOpen]);
 
   const solid = !isHome || scrolled;
-  const navMuted = solid ? "text-ink/80 hover:text-ink" : "text-white/90 hover:text-white";
+  const navMuted = solid
+    ? "text-ink/80 hover:text-ink"
+    : isHome
+      ? "text-stone-600 hover:text-stone-800"
+      : "text-white/90 hover:text-white";
 
   const closeMobile = () => setMenuOpen(false);
 
@@ -68,7 +72,7 @@ export function Header() {
                   "h-[85px] w-auto bg-transparent object-contain transition-[filter] duration-300",
                   solid
                     ? "filter-none"
-                    : "[filter:drop-shadow(0_0_8px_rgba(255,255,255,0.12))_brightness(0)_invert(1)_opacity(0.9)]"
+                    : "[filter:brightness(0)_saturate(0%)_opacity(0.58)]"
                 )}
               />
             </Link>

@@ -64,15 +64,12 @@ export default function TarievenPage() {
 
         <div className="mb-10 space-y-2 rounded-sm bg-[#EDE8DC] p-6 font-lato text-sm text-[#3D5C3D]">
           <p>
-            ✓ <strong>Acupunctuur</strong> en <strong>TuiNa</strong> komen in aanmerking voor vergoeding via de
-            aanvullende verzekering (afhankelijk van uw polis).
+            ✓ <strong>Acupunctuur</strong> en <strong>TuiNa massage</strong> worden vergoed via uw
+            aanvullende zorgverzekering.
           </p>
           <p>
-            ✓ <strong>Alle andere behandelingen komen niet in aanmerking voor vergoeding.</strong>
-          </p>
-          <p className="mt-4 text-xs italic text-[#6B8C6B]">
-            Vergoeding verschilt per zorgverzekeraar. Raadpleeg uw polis of neem contact op met uw verzekeraar.
-            Ren Ji Tang is aangesloten bij Zhong, KAB Koepel en SCAG.
+            ✗ <strong>Cupping, Guasha, Moxibustie, Kruidengeneeskunde en Ontspanningsmassage</strong>{" "}
+            worden niet vergoed.
           </p>
           <p className="pt-2">
             <Link

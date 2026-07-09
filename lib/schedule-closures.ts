@@ -3,9 +3,8 @@ import { formatInTimeZone, fromZonedTime } from "date-fns-tz";
 
 const TZ = "Europe/Amsterdam";
 
-/** Standaardtekst sitewide banner (cursus juni 2026). */
-export const COURSE_2026_JUNE_ANNOUNCEMENT =
-  "Gesloten tot 21 juni" as const;
+/** Leeg = geen sitewide banner (blokkering in boekingen/agenda blijft via `reason`). */
+export const COURSE_2026_JUNE_ANNOUNCEMENT = "" as const;
 
 export type ScheduleClosure = {
   id: string;
@@ -35,7 +34,7 @@ export const SCHEDULE_CLOSURES: ScheduleClosure[] = [
     start: "2026-06-15",
     end: "2026-06-21",
     reason: "Cursus gesloten",
-    announcement: COURSE_2026_JUNE_ANNOUNCEMENT,
+    announcement: "",
     announcementUntil: "2026-06-21",
     // Geen announcementFrom → banner al zichtbaar vóór 15 juni (aanloop)
   },

@@ -5,7 +5,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { AnimatedLine } from "@/components/AnimatedLine";
 import { BEHANDELING_DETAILS, BEHANDELING_HOME_CARDS } from "@/lib/behandelingen-data";
-
 const cardVariants = {
   hidden: { opacity: 0, y: 40 },
   show: (i: number) => ({

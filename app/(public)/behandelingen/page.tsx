@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ParallaxHeroBackground } from "@/components/ParallaxHeroBackground";
+import { BehandelaarsHighlight } from "@/components/sections/BehandelaarsHighlight";
 import { BEHANDELING_HOME_CARDS } from "@/lib/behandelingen-data";
 import { SERVICES, SITE } from "@/lib/site";
 import { Button } from "@/components/ui/Button";
@@ -77,9 +78,15 @@ export default function BehandelingenPage() {
               </li>
             ))}
           </ul>
+        </div>
+      </div>
 
+      <BehandelaarsHighlight />
+
+      <div className="bg-paper pb-20 text-ink">
+        <div className="mx-auto max-w-6xl px-6">
           <section
-            className="mt-14 rounded-2xl border border-[#c8a040]/30 bg-[#F4FAF0] p-6"
+            className="rounded-2xl border border-[#c8a040]/30 bg-[#F4FAF0] p-6"
             aria-labelledby="vergoeding-heading"
           >
             <h2 id="vergoeding-heading" className="font-cormorant text-3xl text-ink">
