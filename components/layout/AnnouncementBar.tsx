@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { getActivePublicAnnouncement } from "@/lib/schedule-closures";
 
-const STORAGE_KEY = "rjt-announcement-dismissed-course-2026-06";
+const STORAGE_KEY = "rjt-announcement-dismissed-vacation-2026-08";
 
 function readDismissed(): boolean {
   if (typeof window === "undefined") return false;
@@ -46,9 +46,6 @@ export function AnnouncementBar() {
       aria-live="polite"
     >
       <p className="min-w-0 flex-1 px-1 font-lato text-sm font-medium leading-snug sm:text-[0.95rem]">
-        <span className="mr-1.5 inline-block" aria-hidden>
-          📚
-        </span>
         {message}
       </p>
       <button

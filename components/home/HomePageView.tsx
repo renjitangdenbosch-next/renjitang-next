@@ -5,11 +5,13 @@ import { Hero } from "@/components/sections/Hero";
 import { OverOns } from "@/components/sections/OverOns";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { HomeTrustGrid } from "@/components/sections/HomeTrustGrid";
+import { VacationNotice } from "@/components/sections/VacationNotice";
 
 export function HomePageView() {
   return (
     <div className="bg-paper text-ink">
       <Hero />
+      <VacationNotice />
       <HomeTrustGrid />
       <BehandelingenGrid />
       <BehandelaarsHighlight />

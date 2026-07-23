@@ -6,6 +6,9 @@ const TZ = "Europe/Amsterdam";
 /** Leeg = geen sitewide banner (blokkering in boekingen/agenda blijft via `reason`). */
 export const COURSE_2026_JUNE_ANNOUNCEMENT = "" as const;
 
+export const VACATION_2026_AUGUST_ANNOUNCEMENT =
+  "Gesloten wegens vakantie · 3 t/m 12 augustus 2026. Online boeken in deze periode is niet mogelijk." as const;
+
 export type ScheduleClosure = {
   id: string;
   /** Inclusief, `yyyy-MM-dd` (Amsterdam-kalenderdag). */
@@ -36,7 +39,15 @@ export const SCHEDULE_CLOSURES: ScheduleClosure[] = [
     reason: "Cursus gesloten",
     announcement: "",
     announcementUntil: "2026-06-21",
-    // Geen announcementFrom → banner al zichtbaar vóór 15 juni (aanloop)
+  },
+  {
+    id: "vacation-2026-august",
+    start: "2026-08-03",
+    end: "2026-08-12",
+    reason: "Gesloten wegens vakantie",
+    announcement: VACATION_2026_AUGUST_ANNOUNCEMENT,
+    // Banner zichtbaar tot en met laatste vakantiedag; vanaf 13 aug automatisch weg
+    announcementUntil: "2026-08-12",
   },
 ];
 
@@ -82,7 +93,7 @@ function isAnnouncementActiveForToday(c: ScheduleClosure, today: string): boolea
 
 /**
  * Actieve sitewide banner op basis van de huidige datum (Amsterdam).
- * Bij meerdere kandidaten: voorkeur voor `course-2026-june`.
+ * Bij meerdere kandidaten: voorkeur voor de meest recente actieve sluiting.
  *
  * Preview: zet `NEXT_PUBLIC_FORCE_COURSE_ANNOUNCEMENT=true` om de cursusbanner
  * altijd te tonen (ook na 21 juni of buiten het normale venster).
@@ -99,8 +110,16 @@ export function getActivePublicAnnouncement(): string | null {
 
   if (active.length === 0) return null;
 
-  const course = active.find((c) => c.id === "course-2026-june");
-  return (course ?? active[0]).announcement.trim();
+  const vacation = active.find((c) => c.id === "vacation-2026-august");
+  return (vacation ?? active[0]).announcement.trim();
+}
+
+/** Of de augustus-vakantiemelding vandaag nog getoond mag worden. */
+export function isVacationAugust2026AnnouncementActive(): boolean {
+  const today = todayAmsterdamDayStr();
+  const vacation = SCHEDULE_CLOSURES.find((c) => c.id === "vacation-2026-august");
+  if (!vacation) return false;
+  return isAnnouncementActiveForToday(vacation, today);
 }
 
 /** Agenda-events voor admin (hele dag geblokkeerd, geen DB-record nodig). */
