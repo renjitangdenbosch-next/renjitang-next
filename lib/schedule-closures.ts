@@ -7,7 +7,7 @@ const TZ = "Europe/Amsterdam";
 export const COURSE_2026_JUNE_ANNOUNCEMENT = "" as const;
 
 export const VACATION_2026_AUGUST_ANNOUNCEMENT =
-  "Gesloten wegens vakantie · 3 t/m 12 augustus 2026. Online boeken in deze periode is niet mogelijk." as const;
+  "Gesloten wegens vakantie · 8 t/m 12 augustus 2026. Online boeken in deze periode is niet mogelijk." as const;
 
 export type ScheduleClosure = {
   id: string;
@@ -42,7 +42,7 @@ export const SCHEDULE_CLOSURES: ScheduleClosure[] = [
   },
   {
     id: "vacation-2026-august",
-    start: "2026-08-03",
+    start: "2026-08-08",
     end: "2026-08-12",
     reason: "Gesloten wegens vakantie",
     announcement: VACATION_2026_AUGUST_ANNOUNCEMENT,

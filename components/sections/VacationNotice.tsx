@@ -4,7 +4,7 @@ import { isVacationAugust2026AnnouncementActive } from "@/lib/schedule-closures"
 import { SITE } from "@/lib/site";
 
 /**
- * Homepage-vakantiemelding voor 3–12 augustus 2026.
+ * Homepage-vakantiemelding voor 8–12 augustus 2026.
  * Verdwijnt automatisch na 12 augustus (Amsterdam-tijd).
  */
 export function VacationNotice() {
@@ -32,10 +32,10 @@ export function VacationNotice() {
           id="vacation-notice-heading"
           className="font-cormorant text-3xl font-normal text-[#1A2E1A] md:text-4xl"
         >
-          Vakantie 3 t/m 12 augustus
+          Vakantie 8 t/m 12 augustus
         </h2>
         <p className="mx-auto mt-4 max-w-xl font-lato text-base leading-relaxed text-[#5A7A5A]">
-          Wij zijn van <strong className="font-semibold text-[#1A2E1A]">3 tot en met 12 augustus 2026</strong>{" "}
+          Wij zijn van <strong className="font-semibold text-[#1A2E1A]">8 tot en met 12 augustus 2026</strong>{" "}
           gesloten wegens vakantie. In deze periode is online reserveren niet mogelijk.
           Vanaf <strong className="font-semibold text-[#1A2E1A]">13 augustus</strong> bent u weer
           van harte welkom.
