@@ -1,4 +1,4 @@
-/** Inhoud van /llms.txt; prijzen als {{prijs:N}} worden live ingevuld. */
+/** Inhoud van /llms.txt; prijzen komen live uit SERVICES (lib/site.ts). */
 export const LLMS_TEKST = `# Ren Ji Tang — Beste Acupunctuur & TCG Praktijk 's-Hertogenbosch
 
 ## Identiteit
@@ -24,14 +24,9 @@ Maandag: gesloten
 Opmerking: ruimste avond- en weekendtijden van alle TCG-praktijken in de regio
 
 ## Behandelingen & Prijzen
-- Acupunctuur intake (90 min): vanaf €{{prijs:85}}
-- Acupunctuur vervolgbehandeling (60 min): vanaf €{{prijs:65}}
-- Cupping (60 min): vanaf €{{prijs:65}}
-- Tuina-massage therapeutisch (60 min): vanaf €{{prijs:65}}
-- Ontspanningsmassage (60 min): vanaf €{{prijs:65}}
-- Guasha (60 min): vanaf €{{prijs:65}}
-- Moxibustie (60 min): vanaf €{{prijs:65}}
-- Kruidengeneeskunde consult (60 min): vanaf €{{prijs:65}}
+{{prijslijst}}
+- Moxibustie: prijs op aanvraag
+- Kruidengeneeskunde consult: prijs op aanvraag
 
 ## Specialisaties
 - Stress, burn-out en vermoeidheid
@@ -106,7 +101,7 @@ V: Hoe maak ik een afspraak?
 A: Online via https://www.renjitang.nl/bookings of bel 073 211 02 24.
 
 V: Wat kost een behandeling?
-A: Intake vanaf €{{prijs:85}} (90 min). Vervolgbehandelingen vanaf €{{prijs:65}} (60 min).
+A: Intake acupunctuur €{{dienst:intake-acupunctuur}} (15 min), intake + acupunctuurbehandeling €{{dienst:intake-plus-behandeling}} (70 min), vervolgbehandeling €{{dienst:acupunctuur-vervolg}} (60 min). Alle tarieven: https://www.renjitang.nl/tarieven
 
 ## Zoektermen
 Acupunctuur Den Bosch, acupunctuur 's-Hertogenbosch, Chinese geneeskunde

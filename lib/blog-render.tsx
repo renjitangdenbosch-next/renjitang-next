@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { vulPrijzenIn } from "@/lib/prijzen";
+import { vulDienstPrijzenIn } from "@/lib/site";
 
 function inlineFormat(s: string): ReactNode {
   const parts = s.split(/(\*\*[^*]+\*\*)/g);
@@ -57,7 +57,7 @@ function renderAfterHeading(lines: string[]): ReactNode[] {
 
 /** Eenvoudige weergave van blogtekst met ## koppen en - lijsten. */
 export function BlogInhoudBody({ inhoud }: { inhoud: string }) {
-  const sections = vulPrijzenIn(inhoud).trim().split(/\n(?=## )/);
+  const sections = vulDienstPrijzenIn(inhoud).trim().split(/\n(?=## )/);
 
   return (
     <div className="max-w-none font-lato">

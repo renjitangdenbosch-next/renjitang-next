@@ -136,3 +136,25 @@ const SERVICES_BASIS: SiteServiceInput[] = [
 ];
 
 export const SERVICES: SiteService[] = SERVICES_BASIS.map(metActuelePrijs);
+
+/** Huidige prijs van een behandeling (incl. eventuele verhoging). */
+export function dienstPrijs(id: string): number {
+  const s = SERVICES.find((x) => x.id === id);
+  if (!s) throw new Error(`Onbekende behandeling: ${id}`);
+  return s.prijs;
+}
+
+/**
+ * Vult vaste teksten met de echte prijslijst:
+ * - `{{dienst:<id>}}` → huidige prijs van die behandeling
+ * - `{{prijslijst}}`  → regel per behandeling: "- Naam (duur min): €prijs"
+ */
+export function vulDienstPrijzenIn(tekst: string): string {
+  return tekst
+    .replace(/\{\{prijslijst\}\}/g, () =>
+      SERVICES.map((s) =>
+        /\d+ min/.test(s.naam) ? `- ${s.naam}: €${s.prijs}` : `- ${s.naam} (${s.duur} min): €${s.prijs}`
+      ).join("\n")
+    )
+    .replace(/\{\{dienst:([a-z0-9-]+)\}\}/g, (_, id: string) => String(dienstPrijs(id)));
+}

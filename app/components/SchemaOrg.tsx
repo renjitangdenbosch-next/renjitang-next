@@ -1,4 +1,4 @@
-import { actuelePrijs } from "@/lib/prijzen";
+import { SERVICES } from "@/lib/site";
 
 const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.renjitang.nl").replace(
   /\/$/,
@@ -45,7 +45,7 @@ export default function SchemaOrg() {
         closes: "17:00",
       },
     ],
-    priceRange: `€${actuelePrijs(65)}-€${actuelePrijs(85)}`,
+    priceRange: `€${Math.min(...SERVICES.map((x) => x.prijs))}-€${Math.max(...SERVICES.map((x) => x.prijs))}`,
     medicalSpecialty: "Acupuncture",
     availableLanguage: ["Dutch", "Chinese"],
     knowsAbout: [
@@ -63,82 +63,21 @@ export default function SchemaOrg() {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Behandelingen Ren Ji Tang",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "MedicalTherapy",
-            name: "Acupunctuur intake",
-            description: "Uitgebreide intake en eerste behandeling TCG",
-          },
-          price: String(actuelePrijs(85)),
-          priceCurrency: "EUR",
-          eligibleDuration: {
-            "@type": "QuantitativeValue",
-            value: 90,
-            unitCode: "MIN",
-          },
+      itemListElement: SERVICES.map((svc) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "MedicalTherapy",
+          name: svc.naam,
+          description: svc.beschrijving,
         },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "MedicalTherapy",
-            name: "Acupunctuur vervolgbehandeling",
-          },
-          price: String(actuelePrijs(65)),
-          priceCurrency: "EUR",
-          eligibleDuration: {
-            "@type": "QuantitativeValue",
-            value: 60,
-            unitCode: "MIN",
-          },
+        price: String(svc.prijs),
+        priceCurrency: "EUR",
+        eligibleDuration: {
+          "@type": "QuantitativeValue",
+          value: svc.duur,
+          unitCode: "MIN",
         },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "MedicalTherapy",
-            name: "Cupping",
-          },
-          price: String(actuelePrijs(65)),
-          priceCurrency: "EUR",
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "MedicalTherapy",
-            name: "Tuina-massage therapeutisch",
-          },
-          price: String(actuelePrijs(65)),
-          priceCurrency: "EUR",
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "MedicalTherapy",
-            name: "Guasha",
-          },
-          price: String(actuelePrijs(65)),
-          priceCurrency: "EUR",
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "MedicalTherapy",
-            name: "Moxibustie",
-          },
-          price: String(actuelePrijs(65)),
-          priceCurrency: "EUR",
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "MedicalTherapy",
-            name: "Kruidengeneeskunde consult",
-          },
-          price: String(actuelePrijs(65)),
-          priceCurrency: "EUR",
-        },
-      ],
+      })),
     },
   };
 
