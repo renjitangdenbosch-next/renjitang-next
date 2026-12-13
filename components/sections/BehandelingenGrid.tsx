@@ -55,7 +55,7 @@ export function BehandelingenGrid() {
               viewport={{ once: true, margin: "-60px" }}
             >
               <motion.div
-                className="group relative cursor-pointer overflow-hidden rounded-sm"
+                className="group relative cursor-pointer overflow-hidden rounded-2xl shadow-[0_14px_40px_-22px_rgba(26,46,26,0.55)]"
                 whileHover={reduceMotion ? undefined : { y: -6 }}
                 onClick={() => router.push(`/behandelingen/${b.slug}`)}
               >

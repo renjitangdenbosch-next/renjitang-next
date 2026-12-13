@@ -13,6 +13,8 @@ const staticPaths = [
   "/behandelingen/kruiden",
   "/over-ons",
   "/tarieven",
+  "/huidwijzer",
+  "/massagewijzer",
   "/zorgverzekering",
   "/locatie",
   "/eerste-bezoek",

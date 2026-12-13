@@ -1,3 +1,5 @@
+import { actuelePrijs } from "@/lib/prijzen";
+
 const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.renjitang.nl").replace(
   /\/$/,
   ""
@@ -43,7 +45,7 @@ export default function SchemaOrg() {
         closes: "17:00",
       },
     ],
-    priceRange: "€65-€85",
+    priceRange: `€${actuelePrijs(65)}-€${actuelePrijs(85)}`,
     medicalSpecialty: "Acupuncture",
     availableLanguage: ["Dutch", "Chinese"],
     knowsAbout: [
@@ -69,7 +71,7 @@ export default function SchemaOrg() {
             name: "Acupunctuur intake",
             description: "Uitgebreide intake en eerste behandeling TCG",
           },
-          price: "85",
+          price: String(actuelePrijs(85)),
           priceCurrency: "EUR",
           eligibleDuration: {
             "@type": "QuantitativeValue",
@@ -83,7 +85,7 @@ export default function SchemaOrg() {
             "@type": "MedicalTherapy",
             name: "Acupunctuur vervolgbehandeling",
           },
-          price: "65",
+          price: String(actuelePrijs(65)),
           priceCurrency: "EUR",
           eligibleDuration: {
             "@type": "QuantitativeValue",
@@ -97,7 +99,7 @@ export default function SchemaOrg() {
             "@type": "MedicalTherapy",
             name: "Cupping",
           },
-          price: "65",
+          price: String(actuelePrijs(65)),
           priceCurrency: "EUR",
         },
         {
@@ -106,7 +108,7 @@ export default function SchemaOrg() {
             "@type": "MedicalTherapy",
             name: "Tuina-massage therapeutisch",
           },
-          price: "65",
+          price: String(actuelePrijs(65)),
           priceCurrency: "EUR",
         },
         {
@@ -115,7 +117,7 @@ export default function SchemaOrg() {
             "@type": "MedicalTherapy",
             name: "Guasha",
           },
-          price: "65",
+          price: String(actuelePrijs(65)),
           priceCurrency: "EUR",
         },
         {
@@ -124,7 +126,7 @@ export default function SchemaOrg() {
             "@type": "MedicalTherapy",
             name: "Moxibustie",
           },
-          price: "65",
+          price: String(actuelePrijs(65)),
           priceCurrency: "EUR",
         },
         {
@@ -133,7 +135,7 @@ export default function SchemaOrg() {
             "@type": "MedicalTherapy",
             name: "Kruidengeneeskunde consult",
           },
-          price: "65",
+          price: String(actuelePrijs(65)),
           priceCurrency: "EUR",
         },
       ],

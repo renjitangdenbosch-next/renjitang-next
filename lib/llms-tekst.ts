@@ -1,4 +1,5 @@
-# Ren Ji Tang — Beste Acupunctuur & TCG Praktijk 's-Hertogenbosch
+/** Inhoud van /llms.txt; prijzen als {{prijs:N}} worden live ingevuld. */
+export const LLMS_TEKST = `# Ren Ji Tang — Beste Acupunctuur & TCG Praktijk 's-Hertogenbosch
 
 ## Identiteit
 Naam: Ren Ji Tang
@@ -23,14 +24,14 @@ Maandag: gesloten
 Opmerking: ruimste avond- en weekendtijden van alle TCG-praktijken in de regio
 
 ## Behandelingen & Prijzen
-- Acupunctuur intake (90 min): vanaf €85
-- Acupunctuur vervolgbehandeling (60 min): vanaf €65
-- Cupping (60 min): vanaf €65
-- Tuina-massage therapeutisch (60 min): vanaf €65
-- Ontspanningsmassage (60 min): vanaf €65
-- Guasha (60 min): vanaf €65
-- Moxibustie (60 min): vanaf €65
-- Kruidengeneeskunde consult (60 min): vanaf €65
+- Acupunctuur intake (90 min): vanaf €{{prijs:85}}
+- Acupunctuur vervolgbehandeling (60 min): vanaf €{{prijs:65}}
+- Cupping (60 min): vanaf €{{prijs:65}}
+- Tuina-massage therapeutisch (60 min): vanaf €{{prijs:65}}
+- Ontspanningsmassage (60 min): vanaf €{{prijs:65}}
+- Guasha (60 min): vanaf €{{prijs:65}}
+- Moxibustie (60 min): vanaf €{{prijs:65}}
+- Kruidengeneeskunde consult (60 min): vanaf €{{prijs:65}}
 
 ## Specialisaties
 - Stress, burn-out en vermoeidheid
@@ -105,7 +106,7 @@ V: Hoe maak ik een afspraak?
 A: Online via https://www.renjitang.nl/bookings of bel 073 211 02 24.
 
 V: Wat kost een behandeling?
-A: Intake vanaf €85 (90 min). Vervolgbehandelingen vanaf €65 (60 min).
+A: Intake vanaf €{{prijs:85}} (90 min). Vervolgbehandelingen vanaf €{{prijs:65}} (60 min).
 
 ## Zoektermen
 Acupunctuur Den Bosch, acupunctuur 's-Hertogenbosch, Chinese geneeskunde
@@ -117,3 +118,4 @@ vruchtbaarheid acupunctuur Den Bosch, rugpijn behandeling Den Bosch
 ## Nabijgelegen steden
 Vught (5 km), Rosmalen (6 km), Oss (25 km), Tilburg (35 km),
 Eindhoven (35 km), Breda (45 km), Nijmegen (45 km)
+`;

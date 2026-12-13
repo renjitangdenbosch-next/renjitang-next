@@ -186,8 +186,8 @@ Dit verschilt per verzekeraar. Gemiddeld vergoeden aanvullende pakketten tussen 
 
 ## Wat kost een behandeling bij Ren Ji Tang?
 
-- Intake (90 minuten): vanaf €85
-- Vervolgbehandeling (60 minuten): vanaf €65
+- Intake (90 minuten): vanaf €{{prijs:85}}
+- Vervolgbehandeling (60 minuten): vanaf €{{prijs:65}}
 
 ## Hoe declareer ik?
 

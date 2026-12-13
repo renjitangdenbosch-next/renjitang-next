@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ParallaxHeroBackground } from "@/components/ParallaxHeroBackground";
 import { SERVICES, SITE } from "@/lib/site";
+import { NieuwePrijsHint, PrijsAankondiging } from "@/components/PrijsAankondiging";
 
 export const metadata: Metadata = {
   title: "Tarieven — Ren Ji Tang",
@@ -38,6 +39,7 @@ export default function TarievenPage() {
       </ParallaxHeroBackground>
 
       <div className="mx-auto max-w-3xl px-6 py-12">
+        <PrijsAankondiging className="mb-8" />
         <div className="mb-8 overflow-hidden rounded-sm border border-stone-200/80 bg-white">
           <div className="grid grid-cols-3 bg-[#F4FAF0] px-6 py-3">
             <span className="font-lato text-xs uppercase tracking-widest text-[#4A9E4A]">Behandeling</span>
@@ -57,6 +59,7 @@ export default function TarievenPage() {
               <span className="self-center font-lato text-sm text-[#6B8C6B]">{s.duur} min</span>
               <span className="self-center text-right font-lato text-sm font-bold text-[#C0392B]">
                 €{s.prijs}
+                <NieuwePrijsHint basisPrijs={s.basisPrijs} />
               </span>
             </div>
           ))}

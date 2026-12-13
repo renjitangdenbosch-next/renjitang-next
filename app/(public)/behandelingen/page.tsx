@@ -5,6 +5,7 @@ import { ParallaxHeroBackground } from "@/components/ParallaxHeroBackground";
 import { BehandelaarsHighlight } from "@/components/sections/BehandelaarsHighlight";
 import { BEHANDELING_HOME_CARDS } from "@/lib/behandelingen-data";
 import { SERVICES, SITE } from "@/lib/site";
+import { PrijsAankondiging } from "@/components/PrijsAankondiging";
 import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
@@ -108,6 +109,7 @@ export default function BehandelingenPage() {
             <p className="mt-3 font-lato text-sm text-muted">
               Actuele prijzen en beschikbaarheid bij het boeken van uw afspraak.
             </p>
+            <PrijsAankondiging className="mt-6" />
             <ul className="mt-10 space-y-4">
               {SERVICES.map((s) => (
                 <li

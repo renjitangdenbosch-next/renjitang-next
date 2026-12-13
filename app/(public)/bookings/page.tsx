@@ -12,6 +12,7 @@ import {
   isScheduleClosedDay,
 } from "@/lib/schedule-closures";
 import { SERVICES } from "@/lib/site";
+import { NieuwePrijsHint, PrijsAankondiging } from "@/components/PrijsAankondiging";
 
 const STAP_ANKERS = [
   "stap-behandeling",
@@ -243,6 +244,7 @@ export default function BookingsPage() {
               <h2 className="font-serif text-xl mb-6">
                 Kies een behandeling
               </h2>
+              <PrijsAankondiging compact className="mb-4" />
               <div className="space-y-3">
                 {SERVICES.map((s) => (
                   <button
@@ -269,6 +271,7 @@ export default function BookingsPage() {
                       <div className="flex items-center gap-3">
                         <span className="font-bold text-rjt-red">
                           €{s.prijs}
+                          <NieuwePrijsHint basisPrijs={s.basisPrijs} className="text-right" />
                         </span>
                         {geselecteerd === s.id && (
                           <span className="text-rjt-red">✓</span>

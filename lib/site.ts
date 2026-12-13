@@ -1,3 +1,4 @@
+import { actuelePrijs } from "@/lib/prijzen";
 /** Bedrijfsgegevens voor copy, JSON-LD en llms.txt */
 export const SITE = {
   name: "Ren Ji Tang",
@@ -37,9 +38,25 @@ export type SiteService = {
   naam: string;
   naamCN: string;
   duur: number;
-  prijs: number;
+  /** Prijs die NU geldt (incl. eventuele verhoging, zie lib/prijzen.ts). */
+  readonly prijs: number;
+  /** Oorspronkelijk tarief, vóór de verhoging van 31-12-2026 23:00. */
+  basisPrijs: number;
   beschrijving: string;
 };
+
+type SiteServiceInput = Omit<SiteService, "prijs" | "basisPrijs"> & { prijs: number };
+
+/** Maakt `prijs` een live getter: rekent op elk moment de geldende prijs uit. */
+function metActuelePrijs(input: SiteServiceInput): SiteService {
+  const { prijs: basisPrijs, ...rest } = input;
+  const s = { ...rest, basisPrijs } as SiteService;
+  Object.defineProperty(s, "prijs", {
+    enumerable: true,
+    get: () => actuelePrijs(basisPrijs),
+  });
+  return s;
+}
 
 /** Oude site-/exportnamen (lowercase) → huidige service-id */
 export const LEGACY_SERVICE_ID_MAP: Record<string, string> = {
@@ -51,7 +68,7 @@ export const LEGACY_SERVICE_ID_MAP: Record<string, string> = {
   ontspanningsmassage: "ontspanningsmassage",
 };
 
-export const SERVICES: SiteService[] = [
+const SERVICES_BASIS: SiteServiceInput[] = [
   {
     id: "intake-acupunctuur",
     naam: "Intake Acupunctuur",
@@ -117,3 +134,5 @@ export const SERVICES: SiteService[] = [
     beschrijving: "Ontspannende massage voor lichaam en geest.",
   },
 ];
+
+export const SERVICES: SiteService[] = SERVICES_BASIS.map(metActuelePrijs);

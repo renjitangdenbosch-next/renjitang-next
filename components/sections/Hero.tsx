@@ -29,7 +29,7 @@ export function Hero() {
       </div>
       <div
         className="pointer-events-none absolute inset-0 z-[1]"
-        style={{ background: "rgba(255, 255, 255, 0.68)" }}
+        style={{ background: "linear-gradient(100deg, rgba(248,252,245,0.9) 0%, rgba(248,252,245,0.72) 45%, rgba(248,252,245,0.18) 100%)" }}
         aria-hidden
       />
       <div
@@ -42,7 +42,7 @@ export function Hero() {
       />
 
       <div className="absolute inset-0 z-20 flex min-h-[max(640px,100svh)] items-center">
-        <div className="relative z-30 mx-auto w-full max-w-6xl px-6 pb-16 pt-28 md:px-10 md:pt-32 lg:px-12">
+        <div className="relative z-30 mx-auto w-full max-w-6xl px-6 pb-32 pt-28 md:px-10 md:pt-32 lg:px-12">
         <div className="max-w-3xl">
           <span
             className="hero-fade-up mb-4 block font-lato text-xs font-medium uppercase tracking-[0.28em] text-[#3B6D11]"
@@ -67,7 +67,7 @@ export function Hero() {
             </Button>
             <Link
               href="/behandelingen"
-              className="sm:min-w-[12rem] inline-block rounded-[4px] border-[1.5px] border-[#27500A] bg-[rgba(255,255,255,0.5)] px-8 py-[13px] text-center font-[family:var(--font-sans),sans-serif] text-[0.8rem] font-normal uppercase tracking-[0.08em] text-[#27500A] transition-[border-color] duration-200 hover:border-[#27500A]"
+              className="sm:min-w-[12rem] inline-block rounded-full border-[1.5px] border-[#27500A] bg-white/70 backdrop-blur-sm px-8 py-[13px] text-center font-[family:var(--font-sans),sans-serif] text-[0.8rem] font-normal uppercase tracking-[0.08em] text-[#27500A] transition duration-200 hover:-translate-y-px hover:bg-white"
             >
               Bekijk behandelingen
             </Link>
@@ -77,7 +77,7 @@ export function Hero() {
       </div>
 
       <div
-        className="absolute bottom-8 left-1/2 z-30 -translate-x-1/2 text-white/40"
+        className="absolute bottom-24 left-1/2 z-30 hidden -translate-x-1/2 text-white/40"
         aria-hidden
       >
         <div className="flex flex-col items-center gap-1">

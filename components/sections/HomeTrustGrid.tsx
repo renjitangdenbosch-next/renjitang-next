@@ -6,7 +6,6 @@ import { Clock, MapPin, Star } from "lucide-react";
 const REVIEW_URL = "https://g.page/r/CWfINr7YXGk6EBM/review";
 
 const gold = "#c8a040";
-const borderGold = "rgba(200,160,64,0.3)";
 
 function useCountUp(target: number, durationMs: number, active: boolean) {
   const [n, setN] = useState(0);
@@ -53,13 +52,13 @@ export function HomeTrustGrid() {
   return (
     <section
       ref={ref}
-      className="bg-[#F4FAF0] py-10 md:py-12"
+      className="bg-[#F4FAF0] pb-10 pt-14 md:pb-12 md:pt-16"
       aria-label="Openingstijden, reviews en klanten"
     >
       <div className="mx-auto max-w-6xl px-6">
-        <div className="grid grid-cols-1 divide-y divide-[rgba(200,160,64,0.12)] md:grid-cols-3 md:divide-x md:divide-y-0 md:divide-[rgba(200,160,64,0.12)]">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {/* CEL 1 */}
-          <div className="flex flex-col items-center gap-3 px-4 py-8 text-center md:px-6 md:py-10">
+          <div className="flex flex-col items-center gap-3 rounded-2xl bg-white px-4 py-8 text-center shadow-sm ring-1 ring-[#1A2E1A]/5 md:px-6 md:py-10">
             <Clock className="h-[18px] w-[18px] shrink-0" style={{ color: gold }} strokeWidth={1.5} aria-hidden />
             <p
               className="font-serif font-light leading-none"
@@ -73,7 +72,7 @@ export function HomeTrustGrid() {
             >
               Openingstijden
             </p>
-            <p className="font-lato" style={{ fontSize: "0.72rem", color: gold, opacity: 0.45 }}>
+            <p className="font-lato" style={{ fontSize: "0.72rem", color: "#8A6D1E" }}>
               9:00 – 20:00 u
             </p>
           </div>
@@ -83,8 +82,7 @@ export function HomeTrustGrid() {
             href={REVIEW_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-col items-center gap-3 px-4 py-8 text-center transition-colors duration-200 hover:bg-white/[0.04] md:px-6 md:py-10"
-            style={{ boxShadow: `inset 0 0 0 1px ${borderGold}` }}
+            className="group flex flex-col items-center gap-3 rounded-2xl bg-white px-4 py-8 text-center shadow-sm ring-1 ring-[#1A2E1A]/5 transition duration-200 hover:-translate-y-0.5 hover:shadow-md md:px-6 md:py-10"
           >
             <Star className="h-[18px] w-[18px] shrink-0" style={{ color: gold }} strokeWidth={1.5} aria-hidden />
             <span className="text-lg leading-none tracking-tight" style={{ color: gold }} aria-hidden>
@@ -96,14 +94,14 @@ export function HomeTrustGrid() {
             <p className="font-lato text-[0.65rem] text-[#1A2E1A]/70">op Google</p>
             <p
               className="font-lato transition-opacity group-hover:opacity-100"
-              style={{ fontSize: "0.72rem", color: gold, opacity: 0.45 }}
+              style={{ fontSize: "0.72rem", color: "#8A6D1E" }}
             >
               Lees onze reviews →
             </p>
           </a>
 
           {/* CEL 3 */}
-          <div className="flex flex-col items-center gap-3 px-4 py-8 text-center md:px-6 md:py-10">
+          <div className="flex flex-col items-center gap-3 rounded-2xl bg-white px-4 py-8 text-center shadow-sm ring-1 ring-[#1A2E1A]/5 md:px-6 md:py-10">
             <MapPin className="h-[18px] w-[18px] shrink-0" style={{ color: gold }} strokeWidth={1.5} aria-hidden />
             <p className="font-serif font-light tabular-nums leading-none" style={{ fontSize: "2.4rem", color: gold }}>
               {count}+
@@ -114,7 +112,7 @@ export function HomeTrustGrid() {
             >
               Tevreden klanten
             </p>
-            <p className="font-lato" style={{ fontSize: "0.72rem", color: gold, opacity: 0.45 }}>
+            <p className="font-lato" style={{ fontSize: "0.72rem", color: "#8A6D1E" }}>
               &apos;s-Hertogenbosch
             </p>
           </div>
@@ -125,7 +123,7 @@ export function HomeTrustGrid() {
             href={REVIEW_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block border border-[rgba(200,160,64,0.3)] px-[1.8rem] py-[0.6rem] font-lato text-[#c8a040] transition-colors duration-200 hover:border-[#c8a040]"
+            className="inline-block rounded-full border border-[rgba(200,160,64,0.45)] bg-white px-[1.8rem] py-[0.6rem] font-lato text-[#8A6D1E] transition duration-200 hover:border-[#c8a040] hover:shadow-sm"
           >
             Lees alle reviews op Google →
           </a>

@@ -29,6 +29,12 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.renjitang.nl")
   ""
 );
 
+/**
+ * Pagina's worden elke minuut ververst, zodat de prijsverhoging van
+ * 31-12-2026 23:00 en het weerbericht zonder nieuwe deploy live gaan.
+ */
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   icons: {
     icon: [

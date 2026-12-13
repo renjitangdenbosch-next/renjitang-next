@@ -17,6 +17,7 @@ import {
 import { nl } from "date-fns/locale";
 import { toZonedTime } from "date-fns-tz";
 import { SERVICES } from "@/lib/site";
+import { PrijsAankondiging } from "@/components/PrijsAankondiging";
 import { cn } from "@/lib/cn";
 
 const TZ = "Europe/Amsterdam";
@@ -190,6 +191,7 @@ export function BookingWizard() {
             <p className="text-sm text-stone-600 dark:text-stone-400">
               Kies de behandeling die bij u past.
             </p>
+            <PrijsAankondiging compact />
             <div className="grid gap-4 sm:grid-cols-2">
               {SERVICES.map((s) => {
                 const selected = serviceId === s.id;
