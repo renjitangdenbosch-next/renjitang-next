@@ -309,3 +309,16 @@ body {
   color: #1A2E1A !important;
   background-color: #f5f0e8 !important;
 }
+
+/* Feestdagen-pop-up */
+@keyframes feestFade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes feestPop { from { opacity: 0; transform: translateY(16px) scale(0.96) } to { opacity: 1; transform: none } }
+@keyframes feestSneeuw { from { transform: translateY(0) } to { transform: translateY(560px) } }
+@keyframes feestLampion { 0%, 100% { transform: rotate(-4deg) } 50% { transform: rotate(4deg) } }
+.feest-fade { animation: feestFade 0.35s ease-out both; }
+.feest-pop { animation: feestPop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.feest-sneeuw { animation: feestSneeuw linear infinite; }
+.feest-lampion { transform-origin: top center; animation: feestLampion 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .feest-fade, .feest-pop, .feest-lampion { animation: none; }
+}
