@@ -2,11 +2,15 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { isFeestdagenWensActief } from "@/components/sections/FeestdagenWens";
+import { isFeestdagenWensActief, isNieuwjaarFase } from "@/components/sections/FeestdagenWens";
 import { SITE } from "@/lib/site";
 
-/** Eén keer per bezoeker tonen (alleen een vlag, geen tracking). */
-const STORAGE_KEY = "rjt-feestdagen-popup-2026";
+/**
+ * Eén keer per bezoeker per fase tonen (alleen een vlag, geen tracking):
+ * de kerstwens tot 1 januari, daarna nog één keer de nieuwjaarswens.
+ */
+const opslagSleutel = (nieuwjaar: boolean) =>
+  nieuwjaar ? "rjt-nieuwjaar-popup-2027" : "rjt-feestdagen-popup-2026";
 
 const SNEEUW = Array.from({ length: 18 }, (_, i) => ({
   left: (i * 37) % 100,
@@ -17,16 +21,19 @@ const SNEEUW = Array.from({ length: 18 }, (_, i) => ({
 
 /**
  * Kerst- en nieuwjaarspop-up. Verschijnt kort na het laden, één keer per
- * bezoeker, en verdwijnt automatisch op 1 januari 2027 om 00:00.
+ * bezoeker per fase, en verdwijnt automatisch na 6 januari 2027.
  */
 export function FeestdagenPopup() {
   const [open, setOpen] = useState(false);
+  const [nieuwjaar, setNieuwjaar] = useState(false);
   const knopRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!isFeestdagenWensActief()) return;
+    const nj = isNieuwjaarFase();
+    setNieuwjaar(nj);
     try {
-      if (window.localStorage.getItem(STORAGE_KEY) === "1") return;
+      if (window.localStorage.getItem(opslagSleutel(nj)) === "1") return;
     } catch {
       /* geen opslag: gewoon tonen */
     }
@@ -37,11 +44,11 @@ export function FeestdagenPopup() {
   const sluit = useCallback(() => {
     setOpen(false);
     try {
-      window.localStorage.setItem(STORAGE_KEY, "1");
+      window.localStorage.setItem(opslagSleutel(nieuwjaar), "1");
     } catch {
       /* negeren */
     }
-  }, []);
+  }, [nieuwjaar]);
 
   useEffect(() => {
     if (!open) return;
@@ -109,15 +116,17 @@ export function FeestdagenPopup() {
             圣诞快乐 · 新年快乐
           </p>
           <h2 id="feest-popup-titel" className="mt-3 font-cormorant text-4xl leading-tight">
-            Fijne feestdagen!
+            {nieuwjaar ? "Gelukkig nieuwjaar!" : "Fijne feestdagen!"}
           </h2>
           <div className="mx-auto mt-3 h-px w-20 bg-[#F3D98B]/60" aria-hidden />
           <p className="mt-4 font-lato text-[0.95rem] leading-relaxed text-white/90">
-            Lieve klanten, dank u wel voor uw vertrouwen in Ren Ji Tang dit jaar. Het was een
+            Lieve klanten, dank u wel voor uw vertrouwen in Ren Ji Tang{nieuwjaar ? " in het afgelopen jaar" : " dit jaar"}. Het was een
             voorrecht u te mogen behandelen en een stukje van uw weg naar balans mee te lopen.
           </p>
           <p className="mt-3 font-lato text-[0.95rem] leading-relaxed text-white/90">
-            Wij wensen u en uw dierbaren warme kerstdagen en een gezond, energiek en evenwichtig 2027.
+            {nieuwjaar
+              ? "Wij wensen u en uw dierbaren een gezond, energiek en evenwichtig 2027. Graag tot snel!"
+              : "Wij wensen u en uw dierbaren warme kerstdagen en een gezond, energiek en evenwichtig 2027."}
           </p>
           <p className="mt-4 font-cormorant text-xl italic text-[#F3D98B]">
             Hartelijke groet, het team van Ren Ji Tang
