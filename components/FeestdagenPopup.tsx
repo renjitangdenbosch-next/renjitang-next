@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { isFeestdagenWensActief, isNieuwjaarFase } from "@/components/sections/FeestdagenWens";
+import { DONEER_URL, isFeestdagenWensActief, isNieuwjaarFase } from "@/components/sections/FeestdagenWens";
 import { SITE } from "@/lib/site";
 
 /**
@@ -21,7 +21,7 @@ const SNEEUW = Array.from({ length: 18 }, (_, i) => ({
 
 /**
  * Kerst- en nieuwjaarspop-up. Verschijnt kort na het laden, één keer per
- * bezoeker per fase, en verdwijnt automatisch na 6 januari 2027.
+ * bezoeker per fase, en verdwijnt automatisch na 15 januari 2027.
  */
 export function FeestdagenPopup() {
   const [open, setOpen] = useState(false);
@@ -69,11 +69,11 @@ export function FeestdagenPopup() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="feest-popup-titel"
-        className="feest-pop relative w-full max-w-md overflow-hidden rounded-3xl bg-gradient-to-b from-[#8E241B] via-[#A8322A] to-[#C0392B] text-center text-white shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]"
+        className="feest-pop relative max-h-[calc(100svh-2rem)] w-full max-w-md overflow-y-auto overflow-x-hidden rounded-3xl bg-gradient-to-b from-[#8E241B] via-[#A8322A] to-[#C0392B] text-center text-white shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Sneeuw */}
-        <div className="pointer-events-none absolute inset-0 motion-reduce:hidden" aria-hidden>
+        <div className="pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden" aria-hidden>
           {SNEEUW.map((s, i) => (
             <span
               key={i}
@@ -132,7 +132,18 @@ export function FeestdagenPopup() {
             Hartelijke groet, het team van Ren Ji Tang
           </p>
 
-          <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
+          <a
+            href={DONEER_URL}
+            target="_blank"
+            rel="noopener"
+            onClick={sluit}
+            className="mt-5 block rounded-2xl bg-[#F3D98B] px-5 py-3 font-lato text-sm font-bold text-[#7A1F17] shadow-md transition hover:-translate-y-0.5"
+          >
+            Doneer nu aan de straathonden en katten in Thailand
+          </a>
+          <p className="mt-2 font-lato text-xs text-white/75">Via Saved Souls Foundation, opent in een nieuw venster</p>
+
+          <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-center">
             <Link
               href={SITE.bookingUrl}
               onClick={sluit}

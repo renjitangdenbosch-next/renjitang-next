@@ -1,7 +1,10 @@
 import { nu } from "@/lib/prijzen";
 
 /** Tot dit moment (Nederlandse tijd) staat de wens op de homepage. */
-export const FEESTDAGEN_WENS_TOT = new Date("2027-01-07T00:00:00+01:00");
+export const FEESTDAGEN_WENS_TOT = new Date("2027-01-16T00:00:00+01:00");
+
+/** Doneerpagina van Saved Souls Foundation (straathonden en katten in Thailand). */
+export const DONEER_URL = "https://www.savedsouls-foundation.org/nl/donate";
 
 /** Vanaf dit moment wordt de kerstwens een nieuwjaarswens. */
 export const NIEUWJAAR_VANAF = new Date("2027-01-01T00:00:00+01:00");
@@ -17,7 +20,7 @@ export function isFeestdagenWensActief(op: Date = nu()): boolean {
 /**
  * Kerst- en nieuwjaarswens voor de klanten.
  * Tot 1 januari een kerstwens, daarna een nieuwjaarswens.
- * Verdwijnt automatisch na 6 januari 2027 (7 januari 00:00).
+ * Verdwijnt automatisch na 15 januari 2027 (16 januari 00:00).
  */
 export function FeestdagenWens() {
   if (!isFeestdagenWensActief()) return null;
@@ -58,6 +61,15 @@ export function FeestdagenWens() {
           <p className="mt-5 font-cormorant text-xl italic text-[#F3D98B]">
             Met hartelijke groet, het team van Ren Ji Tang
           </p>
+          <a
+            href={DONEER_URL}
+            target="_blank"
+            rel="noopener"
+            className="mt-6 inline-block rounded-full bg-[#F3D98B] px-6 py-3 font-lato text-sm font-bold text-[#7A1F17] shadow-md transition hover:-translate-y-0.5"
+          >
+            Doneer nu aan de straathonden en katten in Thailand
+          </a>
+          <p className="mt-2 font-lato text-xs text-white/75">Via Saved Souls Foundation, opent in een nieuw venster</p>
         </div>
       </div>
     </section>
